@@ -55,7 +55,6 @@ Features:
 
 * Replaced NULL values in `discount` using `NVL`
 * Replaced NULL values in `quantity`
-* Created a new column **revenue = amount - discount**
 * Prepared data for downstream analysis
 
 ```sql
@@ -69,7 +68,6 @@ SELECT
     amount,
     NVL(quantity,1) AS quantity,
     NVL(discount,0) AS discount,
-    amount - NVL(discount,0) AS revenue
 FROM sales;
 ```
 
